@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 日志
+logs/*.log
+logs/*.log.*
+
+# 数据库临时文件（保留 bili.db 本身作为示例数据）
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

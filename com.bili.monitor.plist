@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd 配置模板（每 12:00 自动采集一次）
+
+  使用前需要把 `<USER>` 替换为你的 macOS 用户名（终端输入 whoami 查看），
+  然后复制到 ~/Library/LaunchAgents/ 并执行：
+      launchctl load ~/Library/LaunchAgents/com.bili.monitor.plist
+
+  命令生成实际文件（一键替换）：
+      sed 's#<USER>#'"$USER"'#g' com.bili.monitor.plist.template \
+          > ~/Library/LaunchAgents/com.bili.monitor.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.bili.monitor</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/<USER>/bili-game-monitor/.venv/bin/python</string>
+        <string>-m</string>
+        <string>cli.main</string>
+        <string>collect</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/<USER>/bili-game-monitor</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>12</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/<USER>/bili-game-monitor/logs/launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/<USER>/bili-game-monitor/logs/launchd.err.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
